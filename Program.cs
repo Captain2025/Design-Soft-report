@@ -1,115 +1,32 @@
-﻿using System;
-
-
-
-struct Book
-
-{
-
-    public string Title;
-
-    public int Year;
-
-    public bool IsTaken;
-
-}
-
-
-
-class Library
-
-{
-
-    Book[] books = {
-
-        new Book { Title = "1984", Year = 1949, IsTaken = false },
-
-        new Book { Title = "Мастер и Маргарита", Year = 1967, IsTaken = false },
-
-        new Book { Title = "Преступление и наказание", Year = 1866, IsTaken = false },
-
-        new Book { Title = "Война и мир", Year = 1869, IsTaken = false },
-
-        new Book { Title = "Анна Каренина", Year = 1877, IsTaken = false }
-
-    };
-
-
-
-    public void Run()
-
-    {
-
-        while (true)
-
-        {
-
-            Console.WriteLine("\nКоманды: take [название], return [название], list, exit");
-
-            string[] input = Console.ReadLine().Split(' ', 2);
-
-            string cmd = input[0].ToLower();
-
-
-
-            if (cmd == "exit") break;
-
-
-
-            for (int i = 0; i < books.Length; i++)
-
-            {
-
-                if (cmd == "list")
-
-                    Console.WriteLine($"{books[i].Title} ({books[i].Year}) - {(books[i].IsTaken ? "Занята" : "Свободна")}");
-
-                else if (input.Length == 2 && books[i].Title.Equals(input[1], StringComparison.OrdinalIgnoreCase))
-
-                {
-
-                    if (cmd == "take")
-
-                    {
-
-                        if (books[i].IsTaken) Console.WriteLine("Уже занята.");
-
-                        else { books[i].IsTaken = true; Console.WriteLine("Взята."); }
-
-                    }
-
-                    else if (cmd == "return")
-
-                    {
-
-                        if (!books[i].IsTaken) Console.WriteLine("Уже свободна.");
-
-                        else { books[i].IsTaken = false; Console.WriteLine("Возвращена."); }
-
-                    }
-
-                    continue;
-
-                }
-
-            }
-
-
-
-            if (cmd != "list") Console.WriteLine("Книга не найдена.");
-
-        }
-
-    }
-
-}
-
-
+﻿
+using System;
+using System.Diagnostics;
 
 class Program
-
 {
+    static void Main()
+    {
+        int[] a = { 1, 2, 3 }, b = { 4, 5, 6 }, res = new int[a.Length];
 
-    static void Main() => new Library().Run();
+        SumFor(a, b, res);
+        Console.WriteLine("for: " + string.Join(" ", res));
 
+        SumWhile(a, b, res);
+        Console.WriteLine("while: " + string.Join(" ", res));
+    }
+
+    static void SumFor(int[] a, int[] b, int[] r)
+    {
+        if (a.Length != b.Length || b.Length != r.Length)
+            throw new ArgumentException("Массивы разной длины");
+        for (int i = 0; i < a.Length; i++) r[i] = a[i] + b[i];
+    }
+
+    static void SumWhile(int[] a, int[] b, int[] r)
+    {
+        if (a.Length != b.Length || b.Length != r.Length)
+            throw new ArgumentException("Массивы разной длины");
+        int i = 0;
+        while (i < a.Length) r[i] = a[i] + b[i++];
+    }
 }
